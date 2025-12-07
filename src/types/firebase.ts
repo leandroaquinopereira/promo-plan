@@ -111,8 +111,8 @@ export interface Tasting {
   }
   row: number
   city: string
-  startDate: number
-  endDate: number
+  startDate: string
+  endDate: string
   companyId: string
   company: {
     id: string
