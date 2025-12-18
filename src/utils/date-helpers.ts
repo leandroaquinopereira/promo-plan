@@ -1,6 +1,7 @@
+import 'dayjs/locale/pt-br'
+
+import dayjs from 'dayjs'
 import type { Timestamp } from 'firebase/firestore'
-import dayjs from 'dayjs';
-import 'dayjs/locale/pt-br';
 
 /**
  * Converte uma data do Firebase (Timestamp) ou Date normal para Date
@@ -59,20 +60,20 @@ export function convertFirebaseDateForForm(
   return new Date(year, month, day)
 }
 
-dayjs.locale('pt-br');
+dayjs.locale('pt-br')
 
 export function getDaysArray(start: string, end: string) {
-  let current = dayjs(start);
-  const last = dayjs(end);
-  const days = [];
+  let current = dayjs(start)
+  const last = dayjs(end)
+  const days = []
 
   while (current.isBefore(last) || current.isSame(last, 'day')) {
-    days.push(current.format('YYYY-MM-DD'));
-    current = current.add(1, 'day');
+    days.push(current.format('YYYY-MM-DD'))
+    current = current.add(1, 'day')
   }
-  return days;
+  return days
 }
 
 export function formatDateDisplay(dateString: string) {
-  return dayjs(dateString).format('DD/MM (ddd)');
+  return dayjs(dateString).format('DD/MM (ddd)')
 }
