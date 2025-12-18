@@ -1,5 +1,3 @@
-'use client'
-
 import { zodResolver } from '@hookform/resolvers/zod'
 import { submitChecklist } from '@promo/actions/submit-checklist'
 import { Button } from '@promo/components/ui/button'
