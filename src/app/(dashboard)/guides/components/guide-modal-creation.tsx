@@ -35,7 +35,7 @@ import { useServerAction } from 'zsa-react'
 
 const schema = z.object({
   title: z.string().min(1, 'Título é obrigatório'),
-  description: z.string().min(1, 'Descrição é obrigatória'),
+  description: z.string().optional(),
 })
 
 type Schema = z.infer<typeof schema>

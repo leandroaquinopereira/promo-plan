@@ -17,7 +17,7 @@ export const createNewGuide = authProcedure
   .input(
     z.object({
       title: z.string().min(1, 'Título é obrigatório'),
-      description: z.string().min(1, 'Descrição é obrigatória'),
+      description: z.string().nullable().optional(),
     }),
   )
   .output(
