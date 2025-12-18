@@ -33,7 +33,7 @@ export default async function TastingDetailPage({
     id: docSnap.id,
     startDate: formatDate(data.startDate),
     endDate: formatDate(data.endDate),
-    products: data.products || [], 
+    products: data.products || [],
   }
 
   return (
@@ -43,10 +43,10 @@ export default async function TastingDetailPage({
           Execução da Degustação
         </h1>
         <div className="flex flex-col items-end">
-           <span className="text-sm text-muted-foreground">ID: {tastingId}</span>
-           <span className="text-xs text-green-600 bg-green-100 px-2 py-0.5 rounded-full mt-1">
-             Online (Firestore)
-           </span>
+          <span className="text-sm text-muted-foreground">ID: {tastingId}</span>
+          <span className="text-xs text-green-600 bg-green-100 px-2 py-0.5 rounded-full mt-1">
+            Online (Firestore)
+          </span>
         </div>
       </div>
 

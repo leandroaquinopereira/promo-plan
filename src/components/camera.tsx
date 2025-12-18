@@ -3,7 +3,13 @@
 import { useAlertDialog } from '@promo/context/alert-dialog'
 import { dayjsApi } from '@promo/lib/dayjs'
 import { cn } from '@promo/lib/utils'
-import { CameraIcon, CameraOffIcon, Loader, XIcon, SwitchCamera } from 'lucide-react'
+import {
+  CameraIcon,
+  CameraOffIcon,
+  Loader,
+  SwitchCamera,
+  XIcon,
+} from 'lucide-react'
 import {
   type ComponentProps,
   useCallback,
@@ -49,7 +55,9 @@ export function Camera({
   const [hasCameraSupport, setHasCameraSupport] = useState(true)
   const [isCameraOpen, setIsCameraOpen] = useState(false)
   const [isOutsideOfApplication, setIsOutsideOfApplication] = useState(false)
-  const [facingMode, setFacingMode] = useState<'environment' | 'user'>('environment')
+  const [facingMode, setFacingMode] = useState<'environment' | 'user'>(
+    'environment',
+  )
   const [isGettingUserLocation, startGettingUserLocationTransition] =
     useTransition()
 
@@ -90,7 +98,6 @@ export function Camera({
 
       if (videoRef.current) {
         videoRef.current.srcObject = null
-
       }
     }
   }, [])
@@ -106,7 +113,7 @@ export function Camera({
   )
 
   function handleToggleCamera() {
-    handleStopCamera() 
+    handleStopCamera()
     setFacingMode((prev) => (prev === 'environment' ? 'user' : 'environment'))
   }
 
@@ -132,7 +139,7 @@ export function Camera({
       }
 
       try {
-       const stream = await navigator.mediaDevices.getUserMedia({
+        const stream = await navigator.mediaDevices.getUserMedia({
           video: { facingMode: facingMode },
         })
         if (videoRef.current) {
@@ -527,18 +534,20 @@ export function Camera({
                   playsInline
                   muted
                   className="w-full sm:w-full h-auto sm:h-[calc(100dvh-20rem)] object-cover rounded-lg"
-                  style={{ transform: facingMode === 'user' ? 'scaleX(-1)' : 'none' }}
+                  style={{
+                    transform: facingMode === 'user' ? 'scaleX(-1)' : 'none',
+                  }}
                 />
 
                 {hasCameraSupport && !isLoading && (
-                    <Button
-                        size="icon"
-                        variant="secondary"
-                        className="absolute top-4 right-8 sm:right-4 z-20 rounded-full opacity-80 hover:opacity-100"
-                        onClick={handleToggleCamera}
-                    >
-                        <SwitchCamera className="size-5" />
-                    </Button>
+                  <Button
+                    size="icon"
+                    variant="secondary"
+                    className="absolute top-4 right-8 sm:right-4 z-20 rounded-full opacity-80 hover:opacity-100"
+                    onClick={handleToggleCamera}
+                  >
+                    <SwitchCamera className="size-5" />
+                  </Button>
                 )}
 
                 {isLoading && (
