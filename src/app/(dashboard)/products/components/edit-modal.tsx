@@ -28,16 +28,10 @@ const schema = z.object({
     })
     .min(1, { message: 'Nome é obrigatório' }),
   description: z
-    .string({
-      required_error: 'Descrição é obrigatória',
-    })
-    .transform((description) => description || '')
-    .refine((description) => description.length >= 3, {
-      message: 'Descrição deve ter pelo menos 3 caracteres',
-    })
-    .refine((description) => description.length <= 200, {
-      message: 'Descrição deve ter no máximo 200 caracteres',
-    }),
+    .string()
+    .max(200, { message: 'Descrição deve ter no máximo 200 caracteres' })
+    .optional()
+    .or(z.literal('')),
 })
 
 type Schema = z.infer<typeof schema>
